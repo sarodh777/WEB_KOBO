@@ -1,0 +1,26 @@
+.relatedproducts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* Space between h1, hr, and products */
+    height: 90vh; /* Sets a standard height for the section */
+}
+
+.relatedproducts h1 {
+    color: #171717;
+    font-size: 50px;
+    font-weight: 600;
+}
+
+.relatedproducts hr {
+    width: 200px;
+    height: 6px;
+    border-radius: 10px;
+    background: #252525;
+}
+
+.relatedproducts-item {
+    margin-top: 50px; /* Space between the heading/line and the product grid */
+    display: flex;
+    gap: 30px; /* Space between the individual product Item cards */
+}

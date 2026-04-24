@@ -1,0 +1,174 @@
+/* ===== Orders Page CSS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+.orders-root {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: 'Inter', sans-serif;
+  color: #e2e8f0;
+  min-height: 80vh;
+}
+
+.orders-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.orders-header h1 { font-size: 1.75rem; font-weight: 700; margin: 0; }
+
+.orders-count {
+  font-size: 0.85rem;
+  color: #64748b;
+  background: #1a1a2e;
+  border: 1px solid #2d2d4e;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* Order Card */
+.order-card {
+  background: #1a1a2e;
+  border: 1px solid #2d2d4e;
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.order-card.open  { border-color: #4f46e5; }
+
+.order-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+.order-card-header:hover { background: rgba(255,255,255,0.02); }
+
+.order-meta { display: flex; flex-direction: column; gap: 0.2rem; }
+.order-id   { font-weight: 700; font-size: 0.95rem; color: #f1f5f9; }
+.order-date { font-size: 0.78rem; color: #64748b; }
+
+.order-right { display: flex; align-items: center; gap: 1rem; }
+.order-amount { font-weight: 700; font-size: 1rem; color: #f1f5f9; }
+
+.order-status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.order-chevron { font-size: 0.7rem; color: #64748b; }
+
+/* Expanded Details */
+.order-details {
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid #2d2d4e;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.order-items-grid { padding: 1rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: #0f0f1a;
+  border-radius: 10px;
+}
+
+.order-item-img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
+
+.order-item-info { flex: 1; }
+.item-name { font-size: 0.875rem; font-weight: 600; color: #f1f5f9; margin: 0 0 0.2rem; }
+.item-qty  { font-size: 0.78rem; color: #64748b; margin: 0; }
+.item-price { font-weight: 700; font-size: 0.9rem; color: #a78bfa; }
+
+.order-shipping {
+  padding: 1rem;
+  background: rgba(59,130,246,0.06);
+  border: 1px solid rgba(59,130,246,0.15);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+.order-shipping h4 { font-size: 0.85rem; font-weight: 600; margin: 0 0 0.4rem; color: #60a5fa; }
+.order-shipping p  { font-size: 0.82rem; color: #94a3b8; margin: 0.2rem 0; }
+
+.order-totals { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+.total-row.grand { font-weight: 700; font-size: 1rem; color: #f1f5f9; border-top: 1px solid #2d2d4e; padding-top: 0.5rem; margin-top: 0.25rem; }
+.free-tag { color: #4ade80; font-weight: 600; }
+
+/* Loading / Empty */
+.orders-loading {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #64748b;
+}
+
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid #2d2d4e;
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.orders-empty {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  color: #94a3b8;
+  font-family: 'Inter', sans-serif;
+}
+.empty-icon { font-size: 4rem; }
+.orders-empty h2 { font-size: 1.5rem; color: #f1f5f9; margin: 0; }
+.orders-empty p  { font-size: 0.9rem; margin: 0; }
+
+.orders-shop-btn {
+  margin-top: 1rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.orders-shop-btn:hover { opacity: 0.85; }
+
+@media (max-width: 600px) {
+  .order-card-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .order-right { width: 100%; justify-content: space-between; }
+}
