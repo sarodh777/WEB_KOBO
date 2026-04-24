@@ -1,0 +1,19 @@
+# Node / React
+E-commerce/frontend/node_modules/
+E-commerce/frontend/build/
+E-commerce/frontend/.env.local
+E-commerce/frontend/.env
+
+# Java / Maven
+E-commerce/backend/target/
+E-commerce/backend/*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
